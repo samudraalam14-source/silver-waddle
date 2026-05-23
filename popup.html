@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mStock Prompt Generator AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M3 3v18h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 16l4-4 4 4 4-8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">mStock</span>
+        <span class="logo-sub">Prompt Generator AI</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" id="btnSettings" title="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Tab Navigation -->
+    <div class="tabs">
+      <button class="tab active" data-tab="generator">Generator</button>
+      <button class="tab" data-tab="templates">Templates</button>
+      <button class="tab" data-tab="history">History</button>
+    </div>
+
+    <!-- Generator Tab -->
+    <div class="tab-content active" id="tab-generator">
+
+      <!-- Stock Info Banner -->
+      <div class="stock-banner" id="stockBanner">
+        <div class="stock-banner-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <span id="stockBannerText">Detecting stock data from current page...</span>
+        <button class="btn-refresh" id="btnRefreshStock" title="Refresh">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Stock Input -->
+      <div class="form-group">
+        <label class="form-label">Stock Symbol / Company</label>
+        <div class="input-row">
+          <input type="text" class="form-input" id="stockSymbol" placeholder="e.g. RELIANCE, TCS, INFY..." />
+          <button class="btn-secondary btn-sm" id="btnAutoDetect">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Auto
+          </button>
+        </div>
+      </div>
+
+      <!-- Analysis Type -->
+      <div class="form-group">
+        <label class="form-label">Analysis Type</label>
+        <div class="chip-group" id="analysisType">
+          <button class="chip active" data-value="fundamental">Fundamental</button>
+          <button class="chip" data-value="technical">Technical</button>
+          <button class="chip" data-value="sentiment">Sentiment</button>
+          <button class="chip" data-value="comparison">Comparison</button>
+          <button class="chip" data-value="risk">Risk</button>
+          <button class="chip" data-value="portfolio">Portfolio</button>
+        </div>
+      </div>
+
+      <!-- Time Horizon -->
+      <div class="form-group">
+        <label class="form-label">Time Horizon</label>
+        <div class="chip-group" id="timeHorizon">
+          <button class="chip active" data-value="short">Short (1-7d)</button>
+          <button class="chip" data-value="medium">Medium (1-3m)</button>
+          <button class="chip" data-value="long">Long (6m+)</button>
+        </div>
+      </div>
+
+      <!-- Investor Profile -->
+      <div class="form-group">
+        <label class="form-label">Investor Profile</label>
+        <select class="form-select" id="investorProfile">
+          <option value="retail">Retail Investor</option>
+          <option value="trader">Active Trader</option>
+          <option value="swing">Swing Trader</option>
+          <option value="value">Value Investor</option>
+          <option value="growth">Growth Investor</option>
+          <option value="dividend">Dividend Investor</option>
+          <option value="institutional">Institutional</option>
+        </select>
+      </div>
+
+      <!-- Focus Areas -->
+      <div class="form-group">
+        <label class="form-label">Focus Areas <span class="label-hint">(select multiple)</span></label>
+        <div class="chip-group multi" id="focusAreas">
+          <button class="chip" data-value="price_action">Price Action</button>
+          <button class="chip" data-value="financials">Financials</button>
+          <button class="chip" data-value="news">News & Events</button>
+          <button class="chip" data-value="sector">Sector Trends</button>
+          <button class="chip" data-value="fii_dii">FII/DII Data</button>
+          <button class="chip" data-value="options">Options Chain</button>
+          <button class="chip" data-value="pe_ratio">P/E Ratio</button>
+          <button class="chip" data-value="volume">Volume Analysis</button>
+        </div>
+      </div>
+
+      <!-- AI Target -->
+      <div class="form-group">
+        <label class="form-label">Target AI Platform</label>
+        <div class="ai-platform-grid" id="aiPlatform">
+          <button class="ai-btn active" data-value="chatgpt">
+            <span class="ai-icon">🤖</span>
+            <span>ChatGPT</span>
+          </button>
+          <button class="ai-btn" data-value="gemini">
+            <span class="ai-icon">✨</span>
+            <span>Gemini</span>
+          </button>
+          <button class="ai-btn" data-value="claude">
+            <span class="ai-icon">🧠</span>
+            <span>Claude</span>
+          </button>
+          <button class="ai-btn" data-value="perplexity">
+            <span class="ai-icon">🔍</span>
+            <span>Perplexity</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Additional Context -->
+      <div class="form-group">
+        <label class="form-label">Additional Context <span class="label-hint">(optional)</span></label>
+        <textarea class="form-textarea" id="additionalContext" placeholder="e.g. Compare with Nifty 50 benchmark, focus on Q4 results, check for upcoming IPO..."></textarea>
+      </div>
+
+      <!-- Generate Button -->
+      <button class="btn-primary btn-generate" id="btnGenerate">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        Generate AI Prompt
+      </button>
+
+      <!-- Output Section -->
+      <div class="output-section" id="outputSection" style="display:none;">
+        <div class="output-header">
+          <span class="output-label">Generated Prompt</span>
+          <div class="output-actions">
+            <button class="btn-icon-sm" id="btnCopy" title="Copy to clipboard">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copy
+            </button>
+            <button class="btn-icon-sm" id="btnOpenAI" title="Open in AI">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+              Open AI
+            </button>
+            <button class="btn-icon-sm" id="btnSave" title="Save to history">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+                <polyline points="7 3 7 8 15 8"/>
+              </svg>
+              Save
+            </button>
+          </div>
+        </div>
+        <div class="output-body" id="outputBody"></div>
+        <div class="output-meta" id="outputMeta"></div>
+      </div>
+
+    </div>
+
+    <!-- Templates Tab -->
+    <div class="tab-content" id="tab-templates">
+      <div class="templates-search">
+        <input type="text" class="form-input" id="templateSearch" placeholder="Search templates..." />
+      </div>
+      <div class="templates-list" id="templatesList"></div>
+    </div>
+
+    <!-- History Tab -->
+    <div class="tab-content" id="tab-history">
+      <div class="history-header">
+        <span class="history-count" id="historyCount">0 saved prompts</span>
+        <button class="btn-danger-sm" id="btnClearHistory">Clear All</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+
+  </main>
+
+  <!-- Settings Panel -->
+  <div class="settings-panel" id="settingsPanel" style="display:none;">
+    <div class="settings-header">
+      <span>Settings</span>
+      <button class="btn-icon" id="btnCloseSettings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="settings-body">
+      <div class="settings-group">
+        <label class="settings-label">Default AI Platform</label>
+        <select class="form-select" id="settingDefaultAI">
+          <option value="chatgpt">ChatGPT</option>
+          <option value="gemini">Gemini</option>
+          <option value="claude">Claude</option>
+          <option value="perplexity">Perplexity</option>
+        </select>
+      </div>
+      <div class="settings-group">
+        <label class="settings-label">Prompt Language</label>
+        <select class="form-select" id="settingLanguage">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="hinglish">Hinglish</option>
+        </select>
+      </div>
+      <div class="settings-group">
+        <label class="settings-label">Prompt Detail Level</label>
+        <div class="range-row">
+          <span class="range-label">Brief</span>
+          <input type="range" class="form-range" id="settingDetailLevel" min="1" max="3" value="2" />
+          <span class="range-label">Detailed</span>
+        </div>
+      </div>
+      <div class="settings-group">
+        <label class="settings-label toggle-label">
+          <span>Auto-detect stock on page load</span>
+          <label class="toggle">
+            <input type="checkbox" id="settingAutoDetect" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+      </div>
+      <div class="settings-group">
+        <label class="settings-label toggle-label">
+          <span>Include disclaimer in prompts</span>
+          <label class="toggle">
+            <input type="checkbox" id="settingDisclaimer" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+      </div>
+      <button class="btn-primary" id="btnSaveSettings">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
