@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova — Creative Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">Nova<span class="dot">.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#services" class="mobile-link">Services</a></li>
+        <li><a href="#work" class="mobile-link">Work</a></li>
+        <li><a href="#testimonials" class="mobile-link">Testimonials</a></li>
+        <li><a href="#contact" class="mobile-link">Let's Talk</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for new projects
+      </div>
+      <h1 class="hero-title">
+        We craft<br />
+        <em>digital</em> experiences<br />
+        that <span class="highlight">inspire</span>
+      </h1>
+      <p class="hero-subtitle">
+        Nova is a creative studio specializing in brand identity, web design,
+        and digital strategy — turning bold ideas into unforgettable experiences.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">View Our Work</a>
+        <a href="#contact" class="btn btn-ghost">Start a Project</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number" data-target="120">0</span><span>+</span>
+          <span class="stat-label">Projects Done</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="98">0</span><span>%</span>
+          <span class="stat-label">Client Satisfaction</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="8">0</span><span>+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-card card-main">
+        <div class="card-header">
+          <div class="card-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="card-title-small">Latest Project</span>
+        </div>
+        <div class="card-preview">
+          <div class="preview-bar"></div>
+          <div class="preview-bar short"></div>
+          <div class="preview-blocks">
+            <div class="preview-block blue"></div>
+            <div class="preview-block purple"></div>
+            <div class="preview-block pink"></div>
+          </div>
+          <div class="preview-bar medium"></div>
+          <div class="preview-bar short"></div>
+        </div>
+        <div class="card-footer">
+          <span class="tag">Branding</span>
+          <span class="tag">Web</span>
+        </div>
+      </div>
+      <div class="visual-card card-stat">
+        <div class="stat-icon">🚀</div>
+        <div class="stat-info">
+          <span class="stat-val">+47%</span>
+          <span class="stat-desc">Conversion Rate</span>
+        </div>
+      </div>
+      <div class="visual-card card-review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Absolutely stunning work!"</p>
+        <div class="review-author">
+          <div class="author-avatar">JD</div>
+          <span>Jane Doe, CEO</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>Brand Identity</span><span class="sep">✦</span>
+        <span>Web Design</span><span class="sep">✦</span>
+        <span>UI/UX Design</span><span class="sep">✦</span>
+        <span>Motion Graphics</span><span class="sep">✦</span>
+        <span>Digital Strategy</span><span class="sep">✦</span>
+        <span>Product Design</span><span class="sep">✦</span>
+        <span>Brand Identity</span><span class="sep">✦</span>
+        <span>Web Design</span><span class="sep">✦</span>
+        <span>UI/UX Design</span><span class="sep">✦</span>
+        <span>Motion Graphics</span><span class="sep">✦</span>
+        <span>Digital Strategy</span><span class="sep">✦</span>
+        <span>Product Design</span><span class="sep">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-image-wrap">
+            <div class="about-image-bg"></div>
+            <div class="about-image-card">
+              <div class="team-grid">
+                <div class="team-avatar" style="background: linear-gradient(135deg, #6366f1, #8b5cf6)">A</div>
+                <div class="team-avatar" style="background: linear-gradient(135deg, #ec4899, #f43f5e)">B</div>
+                <div class="team-avatar" style="background: linear-gradient(135deg, #06b6d4, #3b82f6)">C</div>
+                <div class="team-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444)">D</div>
+              </div>
+              <p class="team-label">Our Creative Team</p>
+            </div>
+            <div class="about-badge-card">
+              <span class="badge-icon">🏆</span>
+              <div>
+                <strong>Award Winning</strong>
+                <span>Studio 2024</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-content">
+          <div class="section-label">About Us</div>
+          <h2 class="section-title">We believe great design <em>changes everything</em></h2>
+          <p class="about-text">
+            Founded in 2016, Nova is a team of passionate designers, developers, and strategists
+            who believe that exceptional design is the foundation of every successful brand.
+          </p>
+          <p class="about-text">
+            We partner with startups and established companies alike to create digital products
+            that are not only beautiful but also drive real business results.
+          </p>
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>Human-centered design approach</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>Data-driven creative decisions</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>Agile & transparent process</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>Long-term partnership mindset</span>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary">Work With Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Services built for <em>modern brands</em></h2>
+        <p class="section-subtitle">From concept to launch, we cover every aspect of your digital presence.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" data-index="01">
+          <div class="service-icon-wrap">
+            <div class="service-icon">◈</div>
+          </div>
+          <h3>Brand Identity</h3>
+          <p>Logos, color systems, typography, and brand guidelines that make your business instantly recognizable.</p>
+          <ul class="service-list">
+            <li>Logo Design</li>
+            <li>Brand Guidelines</li>
+            <li>Visual Identity</li>
+          </ul>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card featured" data-index="02">
+          <div class="service-icon-wrap">
+            <div class="service-icon">⬡</div>
+          </div>
+          <h3>Web Design & Dev</h3>
+          <p>Pixel-perfect, responsive websites and web apps that convert visitors into loyal customers.</p>
+          <ul class="service-list">
+            <li>UI/UX Design</li>
+            <li>Frontend Development</li>
+            <li>CMS Integration</li>
+          </ul>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card" data-index="03">
+          <div class="service-icon-wrap">
+            <div class="service-icon">◎</div>
+          </div>
+          <h3>Digital Strategy</h3>
+          <p>Research-backed strategies that align your digital presence with your business goals.</p>
+          <ul class="service-list">
+            <li>Market Research</li>
+            <li>Content Strategy</li>
+            <li>Growth Planning</li>
+          </ul>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card" data-index="04">
+          <div class="service-icon-wrap">
+            <div class="service-icon">▣</div>
+          </div>
+          <h3>Motion & Animation</h3>
+          <p>Engaging animations and motion graphics that bring your brand story to life.</p>
+          <ul class="service-list">
+            <li>UI Animations</li>
+            <li>Video Production</li>
+            <li>Interactive Media</li>
+          </ul>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work / Portfolio Section -->
+  <section class="work" id="work">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Our Work</div>
+        <h2 class="section-title">Selected <em>projects</em></h2>
+      </div>
+      <div class="work-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="branding">Branding</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="motion">Motion</button>
+      </div>
+      <div class="work-grid">
+        <div class="work-card" data-category="branding web">
+          <div class="work-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+            <div class="work-overlay">
+              <span class="work-view">View Project →</span>
+            </div>
+            <div class="work-mockup">
+              <div class="mockup-screen">
+                <div class="mockup-bar"></div>
+                <div class="mockup-content">
+                  <div class="mockup-logo">N</div>
+                  <div class="mockup-lines">
+                    <div></div><div></div><div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="work-info">
+            <div class="work-tags"><span>Branding</span><span>Web</span></div>
+            <h3>Nexus Finance</h3>
+            <p>Complete brand overhaul and web platform for a fintech startup.</p>
+          </div>
+        </div>
+        <div class="work-card large" data-category="web">
+          <div class="work-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">
+            <div class="work-overlay">
+              <span class="work-view">View Project →</span>
+            </div>
+            <div class="work-mockup">
+              <div class="mockup-screen">
+                <div class="mockup-bar"></div>
+                <div class="mockup-content">
+                  <div class="mockup-hero-block"></div>
+                  <div class="mockup-grid-small">
+                    <div></div><div></div><div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="work-info">
+            <div class="work-tags"><span>Web</span><span>UI/UX</span></div>
+            <h3>Bloom E-Commerce</h3>
+            <p>A luxury e-commerce experience with immersive product storytelling.</p>
+          </div>
+        </div>
+        <div class="work-card" data-category="motion">
+          <div class="work-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">
+            <div class="work-overlay">
+              <span class="work-view">View Project →</span>
+            </div>
+            <div class="work-mockup">
+              <div class="mockup-screen">
+                <div class="mockup-bar"></div>
+                <div class="mockup-content">
+                  <div class="mockup-chart">
+                    <div class="chart-bar" style="height:60%"></div>
+                    <div class="chart-bar" style="height:80%"></div>
+                    <div class="chart-bar" style="height:45%"></div>
+                    <div class="chart-bar" style="height:90%"></div>
+                    <div class="chart-bar" style="height:70%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="work-info">
+            <div class="work-tags"><span>Motion</span><span>Data Viz</span></div>
+            <h3>Pulse Analytics</h3>
+            <p>Animated data visualization dashboard for a SaaS analytics platform.</p>
+          </div>
+        </div>
+        <div class="work-card" data-category="branding">
+          <div class="work-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)">
+            <div class="work-overlay">
+              <span class="work-view">View Project →</span>
+            </div>
+            <div class="work-mockup">
+              <div class="mockup-screen">
+                <div class="mockup-bar"></div>
+                <div class="mockup-content">
+                  <div class="mockup-brand">
+                    <div class="brand-circle"></div>
+                    <div class="brand-text-lines">
+                      <div></div><div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="work-info">
+            <div class="work-tags"><span>Branding</span></div>
+            <h3>Verdant Organics</h3>
+            <p>Eco-conscious brand identity for a sustainable food company.</p>
+          </div>
+        </div>
+      </div>
+      <div class="work-cta">
+        <a href="#contact" class="btn btn-outline">See All Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Testimonials</div>
+        <h2 class="section-title">What our <em>clients say</em></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card featured-testimonial">
+          <div class="quote-mark">"</div>
+          <p class="testimonial-text">
+            Nova completely transformed our brand. The team's attention to detail and creative vision
+            exceeded every expectation. Our conversion rate jumped 47% within the first month of launch.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar large" style="background: linear-gradient(135deg, #6366f1, #8b5cf6)">SM</div>
+            <div class="author-info">
+              <strong>Sarah Mitchell</strong>
+              <span>CEO, Nexus Finance</span>
+            </div>
+            <div class="testimonial-rating">★★★★★</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <p class="testimonial-text">
+            Working with Nova was a game-changer. They delivered a stunning website that perfectly
+            captures our brand essence. Highly recommend!
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #ec4899, #f43f5e)">JL</div>
+            <div class="author-info">
+              <strong>James Liu</strong>
+              <span>Founder, Bloom</span>
+            </div>
+            <div class="testimonial-rating">★★★★★</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <p class="testimonial-text">
+            The team at Nova is incredibly talented and professional. They understood our vision
+            immediately and brought it to life beautifully.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #06b6d4, #3b82f6)">AR</div>
+            <div class="author-info">
+              <strong>Aisha Rahman</strong>
+              <span>CMO, Verdant Organics</span>
+            </div>
+            <div class="testimonial-rating">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-bg">
+      <div class="cta-blob cta-blob-1"></div>
+      <div class="cta-blob cta-blob-2"></div>
+    </div>
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to build something <em>amazing</em>?</h2>
+        <p>Let's collaborate and create a digital experience that sets you apart from the competition.</p>
+        <a href="#contact" class="btn btn-white">Start Your Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-label">Contact</div>
+          <h2 class="section-title">Let's create something <em>great</em> together</h2>
+          <p class="contact-text">
+            Have a project in mind? We'd love to hear about it. Send us a message
+            and we'll get back to you within 24 hours.
+          </p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">✉</div>
+              <div>
+                <strong>Email</strong>
+                <span>hello@novastudio.co</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">☎</div>
+              <div>
+                <strong>Phone</strong>
+                <span>+1 (555) 123-4567</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">◎</div>
+              <div>
+                <strong>Location</strong>
+                <span>San Francisco, CA</span>
+              </div>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-link">Tw</a>
+            <a href="#" class="social-link">In</a>
+            <a href="#" class="social-link">Dr</a>
+            <a href="#" class="social-link">Bh</a>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="John Doe" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="john@example.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" placeholder="Project Inquiry" />
+            </div>
+            <div class="form-group">
+              <label for="budget">Budget Range</label>
+              <select id="budget">
+                <option value="">Select a range</option>
+                <option>$5k – $10k</option>
+                <option>$10k – $25k</option>
+                <option>$25k – $50k</option>
+                <option>$50k+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-arrow">→</span>
+            </button>
+            <div class="form-success" id="formSuccess">
+              ✓ Message sent! We'll be in touch soon.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">Nova<span class="dot">.</span></a>
+          <p>A creative studio crafting digital experiences that inspire and convert.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">Tw</a>
+            <a href="#" class="social-link">In</a>
+            <a href="#" class="social-link">Dr</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Brand Identity</a></li>
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+            <li><a href="#">Motion Design</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Nova Creative Studio. All rights reserved.</p>
+        <p>Made with ♥ in San Francisco</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
