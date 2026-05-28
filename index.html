@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blackbox Studio — Creative Digital Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #16161f;
+      --border: rgba(255,255,255,0.07);
+      --accent: #7c5cfc;
+      --accent2: #fc5c7d;
+      --text: #f0f0f8;
+      --muted: #8888aa;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(10,10,15,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff !important;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: opacity 0.2s !important;
+    }
+
+    .nav-cta:hover { opacity: 0.85; color: #fff !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,92,252,0.18) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-glow2 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(252,92,125,0.12) 0%, transparent 70%);
+      top: 30%;
+      right: 10%;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(124,92,252,0.12);
+      border: 1px solid rgba(124,92,252,0.3);
+      color: #a78bfa;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #a78bfa;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      max-width: 900px;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 32px rgba(124,92,252,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(124,92,252,0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      padding: 60px 24px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      font-size: 2.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* ── SECTION ── */
+    section { padding: 100px 24px; }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 64px;
+      line-height: 1.7;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--surface); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(124,92,252,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(124,92,252,0.2), rgba(252,92,125,0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .portfolio-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+
+    .portfolio-bg {
+      width: 100%; height: 100%;
+      transition: transform 0.4s;
+    }
+
+    .portfolio-card:hover .portfolio-bg { transform: scale(1.05); }
+
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+
+    .portfolio-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .portfolio-overlay h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* ── PROCESS ── */
+    #process { background: var(--surface); }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .step {
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 24px rgba(124,92,252,0.4);
+    }
+
+    .step h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .author-info span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 100px 24px;
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-glow {
+      position: absolute;
+      width: 600px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .cta-section p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 60px 60px 40px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      max-width: 260px;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: var(--text); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-socials a {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .footer-socials a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── SCROLL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      footer { padding: 48px 24px 32px; }
+      .footer-top { flex-direction: column; }
+      .stats { gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Blackbox Studio</div>
+    <ul class="nav-links">
+      <li><a href="#services">Layanan</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#process">Proses</a></li>
+      <li><a href="#testimonials">Testimoni</a></li>
+      <li><a href="#contact" class="nav-cta">Hubungi Kami</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="badge"><span class="badge-dot"></span> Tersedia untuk Proyek Baru</div>
+    <h1>Kami Membangun<br /><span>Pengalaman Digital</span><br />yang Luar Biasa</h1>
+    <p class="hero-sub">
+      Agensi kreatif digital yang mengubah ide Anda menjadi produk digital yang indah, fungsional, dan berdampak nyata.
+    </p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">Lihat Portfolio</a>
+      <a href="#contact" class="btn-secondary">Mulai Proyek</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat reveal">
+      <div class="stat-num">150+</div>
+      <div class="stat-label">Proyek Selesai</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Klien Puas</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Tahun Pengalaman</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">Penghargaan</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-label">Layanan Kami</p>
+    <h2 class="section-title">Apa yang Kami Tawarkan</h2>
+    <p class="section-sub">Solusi digital lengkap dari desain hingga pengembangan, dirancang untuk membawa bisnis Anda ke level berikutnya.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>Desain antarmuka yang intuitif dan estetis, berfokus pada pengalaman pengguna yang menyenangkan dan konversi tinggi.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Pengembangan website modern dengan teknologi terkini — cepat, responsif, dan SEO-friendly untuk semua perangkat.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📱</div>
+        <h3>Mobile App</h3>
+        <p>Aplikasi mobile iOS & Android yang powerful, dengan performa tinggi dan pengalaman pengguna yang luar biasa.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🚀</div>
+        <h3>Brand Identity</h3>
+        <p>Membangun identitas merek yang kuat dan konsisten — logo, panduan merek, dan aset visual yang berkesan.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📊</div>
+        <h3>Digital Marketing</h3>
+        <p>Strategi pemasaran digital yang terukur — SEO, iklan berbayar, dan konten yang menghasilkan pertumbuhan nyata.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">☁️</div>
+        <h3>Cloud & DevOps</h3>
+        <p>Infrastruktur cloud yang skalabel dan andal, dengan pipeline CI/CD untuk deployment yang cepat dan aman.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Karya Terbaik Kami</h2>
+    <p class="section-sub">Setiap proyek adalah cerita unik. Berikut beberapa karya yang kami banggakan.</p>
+    <div class="portfolio-grid">
+      <div class="portfolio-card reveal">
+        <svg class="portfolio-bg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#1a1a2e"/>
+              <stop offset="100%" style="stop-color:#16213e"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#g1)"/>
+          <circle cx="200" cy="120" r="80" fill="rgba(124,92,252,0.15)" />
+          <circle cx="200" cy="120" r="50" fill="rgba(124,92,252,0.25)" />
+          <rect x="120" y="90" width="160" height="10" rx="5" fill="rgba(124,92,252,0.6)"/>
+          <rect x="140" y="110" width="120" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+          <rect x="150" y="128" width="100" height="8" rx="4" fill="rgba(255,255,255,0.15)"/>
+          <rect x="100" y="200" width="200" height="40" rx="8" fill="rgba(124,92,252,0.3)"/>
+          <rect x="160" y="212" width="80" height="16" rx="4" fill="rgba(124,92,252,0.7)"/>
+        </svg>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Web App</div>
+          <h3>FinTrack Dashboard</h3>
+        </div>
+      </div>
+      <div class="portfolio-card reveal">
+        <svg class="portfolio-bg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#0f2027"/>
+              <stop offset="100%" style="stop-color:#203a43"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#g2)"/>
+          <rect x="140" y="40" width="120" height="220" rx="20" fill="rgba(255,255,255,0.05)" stroke="rgba(252,92,125,0.4)" stroke-width="1.5"/>
+          <rect x="155" y="60" width="90" height="14" rx="7" fill="rgba(252,92,125,0.5)"/>
+          <rect x="155" y="84" width="90" height="80" rx="8" fill="rgba(252,92,125,0.15)"/>
+          <rect x="155" y="174" width="40" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+          <rect x="155" y="190" width="60" height="8" rx="4" fill="rgba(255,255,255,0.15)"/>
+          <rect x="155" y="220" width="90" height="24" rx="12" fill="rgba(252,92,125,0.5)"/>
+        </svg>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Mobile App</div>
+          <h3>ShopEase E-Commerce</h3>
+        </div>
+      </div>
+      <div class="portfolio-card reveal">
+        <svg class="portfolio-bg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#1a0533"/>
+              <stop offset="100%" style="stop-color:#2d1b69"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#g3)"/>
+          <circle cx="100" cy="80" r="40" fill="rgba(124,92,252,0.2)"/>
+          <circle cx="300" cy="200" r="60" fill="rgba(252,92,125,0.15)"/>
+          <rect x="60" y="130" width="280" height="2" fill="rgba(255,255,255,0.1)"/>
+          <rect x="60" y="150" width="200" height="10" rx="5" fill="rgba(255,255,255,0.15)"/>
+          <rect x="60" y="170" width="160" height="8" rx="4" fill="rgba(255,255,255,0.1)"/>
+          <rect x="60" y="190" width="120" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
+          <rect x="60" y="220" width="100" height="32" rx="16" fill="rgba(124,92,252,0.6)"/>
+        </svg>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Branding</div>
+          <h3>NovaTech Identity</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <p class="section-label">Cara Kerja</p>
+    <h2 class="section-title">Proses Kami yang Terbukti</h2>
+    <p class="section-sub">Metodologi yang terstruktur untuk memastikan setiap proyek berjalan lancar dan menghasilkan hasil terbaik.</p>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Diskusi & Riset</h3>
+        <p>Kami memahami kebutuhan, tujuan, dan target audiens Anda secara mendalam sebelum memulai.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3>Strategi & Desain</h3>
+        <p>Merancang solusi yang tepat dengan wireframe, prototipe, dan desain visual yang memukau.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>Pengembangan</h3>
+        <p>Membangun produk dengan kode berkualitas tinggi, terstruktur, dan mudah dipelihara.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h3>Peluncuran & Dukungan</h3>
+        <p>Meluncurkan produk dengan mulus dan memberikan dukungan berkelanjutan pasca-peluncuran.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <p class="section-label">Testimoni</p>
+    <h2 class="section-title">Kata Klien Kami</h2>
+    <p class="section-sub">Kepuasan klien adalah prioritas utama kami. Inilah yang mereka katakan.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Blackbox Studio benar-benar mengubah bisnis kami. Website baru kami meningkatkan konversi hingga 3x lipat dalam 2 bulan pertama!"</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background: linear-gradient(135deg, #7c5cfc, #fc5c7d);">A</div>
+          <div class="author-info">
+            <strong>Andi Pratama</strong>
+            <span>CEO, TechVenture ID</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Tim yang sangat profesional dan kreatif. Mereka tidak hanya membangun apa yang kami minta, tapi memberikan solusi yang jauh lebih baik."</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">S</div>
+          <div class="author-info">
+            <strong>Sari Dewi</strong>
+            <span>Founder, GreenLife Co.</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Aplikasi mobile yang mereka buat mendapat rating 4.9 di App Store. Kualitas kode dan desainnya benar-benar kelas dunia."</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">R</div>
+          <div class="author-info">
+            <strong>Rizky Hamdani</strong>
+            <span>CTO, Nusantara Digital</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="cta-glow"></div>
+    <p class="section-label">Mulai Sekarang</p>
+    <h2>Siap Membangun<br /><span style="background: linear-gradient(135deg, #7c5cfc, #fc5c7d); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Sesuatu yang Luar Biasa?</span></h2>
+    <p>Ceritakan proyek Anda kepada kami. Kami siap membantu mewujudkan visi Anda.</p>
+    <div style="position:relative; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a href="mailto:hello@blackboxstudio.id" class="btn-primary">Kirim Email</a>
+      <a href="https://wa.me/6281234567890" class="btn-secondary">WhatsApp Kami</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Blackbox Studio</div>
+        <p>Agensi kreatif digital yang berdedikasi untuk membangun pengalaman digital yang luar biasa bagi bisnis Anda.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#">UI/UX Design</a></li>
+          <li><a href="#">Web Development</a></li>
+          <li><a href="#">Mobile App</a></li>
+          <li><a href="#">Brand Identity</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Portfolio</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Karir</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="#">hello@blackboxstudio.id</a></li>
+          <li><a href="#">+62 812-3456-7890</a></li>
+          <li><a href="#">Jakarta, Indonesia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Blackbox Studio. Semua hak dilindungi.</p>
+      <div class="footer-socials">
+        <a href="#">in</a>
+        <a href="#">tw</a>
+        <a href="#">ig</a>
+        <a href="#">gh</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth nav highlight
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? '#f0f0f8' : '';
+      });
+    });
+  </script>
+</body>
+</html>
